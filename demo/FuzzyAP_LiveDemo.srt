@@ -1,0 +1,35 @@
+﻿1
+00:00:00,000 --> 00:00:18,000
+Hi, this is the code demo of FuzzyAP. I will run one file, in five parts: the rule base, one inference step, a simulated day, a patient cohort, and the takeaway.
+
+2
+00:00:18,000 --> 00:00:38,000
+Part one: the fuzzy sets. Two inputs — glucose error and trend — five terms each. The output is an insulin rate between zero and six units per hour. Those sets generate twenty-five rules: rows are error, columns are trend.
+
+3
+00:00:38,000 --> 00:00:55,000
+Look at two corners. Bottom-right: very high and rising fast — give a lot. Top-left: very low and falling — stop. Everything in between is a blend of the rules.
+
+4
+00:00:55,000 --> 00:01:15,000
+Part two: one decision. Glucose is one thirty, trend plus zero point four. Fuzzification gives zero point three three in Normal and zero point five in High. Two rules fire, and the centroid is four point four six units per hour.
+
+5
+00:01:15,000 --> 00:01:30,000
+The other defuzzification methods give similar numbers, from four point four to six — the choice of method is not what makes the controller work.
+
+6
+00:01:30,000 --> 00:02:20,000
+Part three: a simulated day, four controllers, meals never announced, averaged over three seeds. Fixed basal holds thirty-six percent in range. Basal-bolus reaches seventy-eight, but eight percent of the day is below seventy — that is hypoglycaemia. PID is sixty-seven. FuzzyAP is seventy point four, with zero time below range.
+
+7
+00:02:20,000 --> 00:03:05,000
+Part four: five virtual patients, sensitivity from zero point six to one point six times, and the settings are frozen after one tuning session. PID falls to sixty-six. The fixed carb-ratio regimen spends forty-five percent of the day below range on the most sensitive subject. FuzzyAP holds seventy percent and never goes low.
+
+8
+00:03:05,000 --> 00:03:24,000
+Part five: twenty-five rules, two inputs, one tuning session — plus thirty-four points of time in range over open loop, no hypoglycaemia, and every output traceable to a rule.
+
+9
+00:03:24,000 --> 00:03:40,000
+The code and the report are in the repository. Thanks for watching.
