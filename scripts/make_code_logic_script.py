@@ -8,6 +8,7 @@ and how the algorithm turns the problem into a better result.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -104,6 +105,27 @@ def srt_time(seconds: float) -> str:
     return f"{h:02d}:{m:02d}:{s:06.3f}".replace(".", ",")
 
 
+def sync_timings_from_video() -> None:
+    """If the walkthrough video exists, use its real subtitle timings."""
+    global BEATS
+    candidates = [ROOT / "FuzzyAP_CodeWalkthrough.srt", DEMO / "FuzzyAP_CodeWalkthrough.srt"]
+    srt = next((p for p in candidates if p.exists()), None)
+    if srt is None:
+        return
+    text = srt.read_text(encoding="utf-8-sig")
+    pairs = re.findall(r"(\d\d):(\d\d):(\d\d)[,.](\d\d\d) --> (\d\d):(\d\d):(\d\d)[,.](\d\d\d)",
+                       text)
+    if len(pairs) != len(BEATS):
+        return
+    times = []
+    for p in pairs:
+        start = int(p[0]) * 3600 + int(p[1]) * 60 + int(p[2]) + int(p[3]) / 1000
+        end = int(p[4]) * 3600 + int(p[5]) * 60 + int(p[6]) + int(p[7]) / 1000
+        times.append((int(start), int(end)))
+    BEATS = [(s, e, screen, en, zh, cue) for (s, e), (_, _, screen, en, zh, cue)
+             in zip(times, BEATS)]
+
+
 def build_srt() -> Path:
     lines = []
     for i, (start, end, _s, en, _z, _a) in enumerate(BEATS, 1):
@@ -114,6 +136,7 @@ def build_srt() -> Path:
 
 
 def build_md() -> Path:
+    sync_timings_from_video()
     total = BEATS[-1][1]
     short_total = SHORT[-1][1]
     out = [
