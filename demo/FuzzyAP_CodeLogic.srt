@@ -1,0 +1,23 @@
+﻿1
+00:00:00,000 --> 00:00:14,000
+This video explains the code. The whole controller is one function of the glucose reading: it takes the CGM value, and returns an insulin rate between zero and six units per hour.
+
+2
+00:00:14,000 --> 00:00:40,000
+The logic is the clinician's, written down. Two inputs, error and trend, five terms each. That gives twenty-five rules: rows are error, columns are trend. High and rising means more insulin, low and falling means stop. No physiological model is fitted.
+
+3
+00:00:40,000 --> 00:01:15,000
+One decision is computed in three lines of intent: fuzzify the inputs, clip and aggregate the rules with a maximum, then take the centroid. For glucose one thirty and a rising trend, two rules fire, and the centroid is four point four six units per hour.
+
+4
+00:01:15,000 --> 00:01:50,000
+The fuzzy block alone is not safe, so the logic has a second layer after it. Suspend below eighty. Suspend if the thirty-minute projection falls below ninety. Six units an hour ceiling, one unit per cycle rate limit, and a dose cap. This layer is deterministic, so a wrong rule can never become an unsafe command.
+
+5
+00:01:50,000 --> 00:02:20,000
+To prove the logic works, the same simulator runs four controllers on identical information: no meal announcements. Open loop holds thirty-six percent of the day in range. Basal-bolus reaches seventy-eight, but eight percent of the day is below seventy, which is hypoglycaemia. PID is sixty-seven. FuzzyAP is seventy point four, with zero time below range.
+
+6
+00:02:20,000 --> 00:02:40,000
+Two checks close the loop. My engine reproduces the tutorial fan example to three point three times ten to the minus five percent against scikit-fuzzy. And on five virtual patients with sensitivity from zero point six to one point six, with settings tuned once and frozen, FuzzyAP holds seventy percent with zero time below range, while the fixed carb ratio falls to forty-five percent below range. That is the logic, and that is why the result is better.
