@@ -1,6 +1,6 @@
 # FuzzyAP - fuzzy-logic closed-loop insulin delivery
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/wqwdsg/fuzzyap/blob/main/demo/FuzzyAP_Demo.ipynb) — fuzzy-logic closed-loop insulin delivery
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)
 
 Course project: a 25-rule Mamdani controller for automated insulin delivery in
 type 1 diabetes, compared against fixed basal, carbohydrate-counted basal-bolus
