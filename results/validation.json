@@ -1,0 +1,14 @@
+{
+  "max_delta": 3.3333333329110815e-05,
+  "defuzz": {
+    "centroid": 4.459,
+    "bisector": 4.61,
+    "mom": 5.2,
+    "lom": 6.0,
+    "som": 4.4
+  },
+  "defuzz_point": {
+    "error": 20.0,
+    "trend": 0.4
+  }
+}
