@@ -1,4 +1,4 @@
-# FuzzyAP
+# FuzzyAP - fuzzy-logic closed-loop insulin delivery
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/wqwdsg/fuzzyap/blob/main/demo/FuzzyAP_Demo.ipynb) — fuzzy-logic closed-loop insulin delivery
 
