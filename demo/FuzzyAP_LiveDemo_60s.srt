@@ -1,0 +1,19 @@
+﻿1
+00:00:00,000 --> 00:00:08,000
+This is FuzzyAP in one minute: the rule base, one decision, and the result.
+
+2
+00:00:08,000 --> 00:00:25,000
+Twenty-five rules. Rows are glucose error, columns are trend. Bottom right: high and rising fast, give a lot. Top left: low and falling fast, stop.
+
+3
+00:00:25,000 --> 00:00:38,000
+Glucose one thirty, rising zero point four: two rules fire, centroid four point four six units per hour.
+
+4
+00:00:38,000 --> 00:00:55,000
+Three days, meals never announced, four controllers. Open loop thirty-six percent in range. Basal-bolus reaches seventy-eight, but eight percent of the day is below seventy, that is hypoglycaemia. PID is sixty-seven.
+
+5
+00:00:55,000 --> 00:01:01,000
+FuzzyAP: seventy point four, zero below seventy. Links in the repository.
